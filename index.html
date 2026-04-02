@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizational Development Specialist Proposal | Ebenezer Osei for UTI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --uti-blue: #285BA8;
+            --uti-blue-dark: #1e4a8a;
+            --uti-blue-light: #e8eef5;
+            --uti-red: #E84C3D;
+            --uti-red-light: #fdecea;
+            --uti-green: #4BA86D;
+            --uti-green-light: #eaf5ee;
+            --uti-amber: #F5A623;
+            --uti-amber-light: #fef6e7;
+            --uti-dark: #111827;
+            --uti-gray: #6b7280;
+            --uti-light: #f9fafb;
+            --gradient-primary: linear-gradient(135deg, #1a2742 0%, #1e3a5f 50%, #285BA8 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--uti-dark);
+            background: #f9fafb;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── Navigation ── */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(40,91,168,0.08);
+            transition: box-shadow 0.3s;
+        }
+        .nav.scrolled { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0.75rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 0.75rem; }
+        .nav-logo-mark {
+            height: 32px; display: flex; align-items: center;
+            font-weight: 900; font-size: 1.15rem;
+            color: var(--uti-blue); letter-spacing: -0.03em;
+        }
+        .nav-logo-text {
+            font-size: 0.8rem; color: var(--uti-gray); font-weight: 500;
+        }
+        .nav-logo-text strong { color: var(--uti-dark); font-weight: 700; }
+        .nav-links { display: flex; gap: 0.25rem; }
+        .nav-links a {
+            color: var(--uti-gray); text-decoration: none;
+            font-size: 0.8rem; font-weight: 500;
+            padding: 0.5rem 0.85rem; border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--uti-blue); background: var(--uti-blue-light);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-primary);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(40,91,168,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(232,76,61,0.08) 0%, transparent 50%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0; opacity: 0.03;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 900px; text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 0.4rem 1rem; border-radius: 6px;
+            color: rgba(255,255,255,0.9); font-size: 0.75rem;
+            font-weight: 500; margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        .hero-badge .dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--uti-red);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800; color: white;
+            line-height: 1.15; margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 .accent { color: var(--uti-red); }
+        .hero p {
+            font-size: 1.1rem; color: rgba(255,255,255,0.75);
+            max-width: 680px; margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--uti-red); color: white;
+            padding: 0.85rem 2rem; border-radius: 8px;
+            font-weight: 600; font-size: 0.95rem;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer; border: none;
+        }
+        .hero-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(232,76,61,0.3);
+        }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 3rem;
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .num {
+            font-size: 2rem; font-weight: 800; color: var(--uti-red);
+        }
+        .hero-stat .label {
+            font-size: 0.75rem; color: rgba(255,255,255,0.5);
+            font-weight: 500; margin-top: 0.25rem;
+        }
+
+        /* ── Sections ── */
+        section { padding: 5rem 2rem; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.1em;
+            padding: 0.35rem 0.85rem; border-radius: 6px;
+            margin-bottom: 0.75rem;
+        }
+        .section-label.blue { color: var(--uti-blue); background: var(--uti-blue-light); }
+        .section-label.red { color: var(--uti-red); background: var(--uti-red-light); }
+        .section-label.green { color: var(--uti-green); background: var(--uti-green-light); }
+        .section-label.amber { color: #b45309; background: var(--uti-amber-light); }
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 800; color: var(--uti-dark);
+            line-height: 1.2; margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        .section-subtitle {
+            font-size: 1rem; color: var(--uti-gray);
+            max-width: 600px; margin-bottom: 2.5rem;
+        }
+
+        /* ── Cards Grid ── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.75rem;
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .card-icon {
+            width: 44px; height: 44px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; margin-bottom: 1rem;
+        }
+        .card-icon.blue { background: var(--uti-blue-light); }
+        .card-icon.red { background: var(--uti-red-light); }
+        .card-icon.green { background: var(--uti-green-light); }
+        .card-icon.amber { background: var(--uti-amber-light); }
+        .card h3 {
+            font-size: 1.05rem; font-weight: 700;
+            margin-bottom: 0.5rem; color: var(--uti-dark);
+        }
+        .card p {
+            font-size: 0.88rem; color: var(--uti-gray);
+            line-height: 1.6;
+        }
+
+        /* ── Pipeline Diagram ── */
+        .pipeline-diagram {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+        .pipeline-flow {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            overflow-x: auto;
+        }
+        .pipeline-step {
+            flex: 1;
+            min-width: 160px;
+            padding: 1.25rem;
+            text-align: center;
+            position: relative;
+            background: var(--uti-light);
+            border-radius: 8px;
+            margin: 0 0.35rem;
+        }
+        .pipeline-step::after {
+            content: '';
+            position: absolute;
+            right: -12px; top: 50%;
+            transform: translateY(-50%);
+            width: 0; height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 10px solid var(--uti-blue);
+            opacity: 0.4;
+            z-index: 2;
+        }
+        .pipeline-step:last-child::after { display: none; }
+        .ps-num {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.72rem; font-weight: 800;
+            color: white;
+            margin: 0 auto 0.6rem;
+        }
+        .pipeline-step:nth-child(1) .ps-num { background: var(--uti-blue); }
+        .pipeline-step:nth-child(2) .ps-num { background: var(--uti-red); }
+        .pipeline-step:nth-child(3) .ps-num { background: var(--uti-blue); }
+        .pipeline-step:nth-child(4) .ps-num { background: var(--uti-amber); }
+        .pipeline-step:nth-child(5) .ps-num { background: var(--uti-green); }
+        .ps-title {
+            font-size: 0.82rem; font-weight: 700;
+            color: var(--uti-dark); margin-bottom: 0.3rem;
+        }
+        .ps-desc {
+            font-size: 0.7rem; color: var(--uti-gray);
+            line-height: 1.4;
+        }
+
+        /* ── Dashboard Section ── */
+        .dashboard-section {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .dash-header {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 1.5rem;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .dash-header h3 { font-size: 1.1rem; font-weight: 700; }
+        .dash-tabs {
+            display: flex; gap: 0.25rem;
+            background: var(--uti-light);
+            padding: 0.25rem; border-radius: 8px;
+        }
+        .dash-tab {
+            padding: 0.4rem 1rem; border-radius: 6px;
+            font-size: 0.78rem; font-weight: 500;
+            border: none; cursor: pointer;
+            background: transparent; color: var(--uti-gray);
+            transition: all 0.2s;
+        }
+        .dash-tab.active {
+            background: white; color: var(--uti-blue);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .kpi {
+            background: var(--uti-light);
+            border-radius: 8px; padding: 1.25rem;
+        }
+        .kpi-label {
+            font-size: 0.72rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            color: var(--uti-gray); margin-bottom: 0.4rem;
+        }
+        .kpi-value {
+            font-size: 1.8rem; font-weight: 800;
+            color: var(--uti-dark);
+        }
+        .kpi-change {
+            font-size: 0.75rem; font-weight: 600;
+            margin-top: 0.2rem;
+        }
+        .kpi-change.up { color: #22c55e; }
+        .kpi-change.down { color: #ef4444; }
+        .kpi-change.neutral { color: var(--uti-blue); }
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.25rem;
+        }
+        .chart-box {
+            background: var(--uti-light);
+            border-radius: 8px; padding: 1.25rem;
+        }
+        .chart-box h4 {
+            font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 1rem; color: var(--uti-dark);
+        }
+        .chart-container {
+            position: relative;
+            height: 260px;
+        }
+
+        /* ── Roadmap ── */
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        .roadmap-phase {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+        .roadmap-phase::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+        .roadmap-phase.p1::before { background: var(--uti-blue); }
+        .roadmap-phase.p2::before { background: var(--uti-red); }
+        .roadmap-phase.p3::before { background: var(--uti-green); }
+        .phase-label {
+            font-size: 0.68rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+        .p1 .phase-label { color: var(--uti-blue); }
+        .p2 .phase-label { color: var(--uti-red); }
+        .p3 .phase-label { color: var(--uti-green); }
+        .roadmap-phase h4 {
+            font-size: 1rem; font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .roadmap-phase ul { list-style: none; padding: 0; }
+        .roadmap-phase li {
+            font-size: 0.82rem; color: var(--uti-gray);
+            padding: 0.3rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        .roadmap-phase li::before {
+            content: '';
+            position: absolute; left: 0; top: 0.65rem;
+            width: 6px; height: 6px; border-radius: 50%;
+        }
+        .p1 li::before { background: var(--uti-blue); }
+        .p2 li::before { background: var(--uti-red); }
+        .p3 li::before { background: var(--uti-green); }
+
+        /* ── Value Alignment ── */
+        .alignment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        .align-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.06);
+            display: flex; gap: 1rem;
+        }
+        .align-icon {
+            width: 40px; height: 40px; min-width: 40px;
+            border-radius: 8px;
+            background: var(--gradient-primary);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.1rem;
+        }
+        .align-card h4 {
+            font-size: 0.92rem; font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .align-card p {
+            font-size: 0.82rem; color: var(--uti-gray);
+            line-height: 1.6;
+        }
+        .align-tag {
+            display: inline-block;
+            font-size: 0.68rem; font-weight: 600;
+            padding: 0.2rem 0.6rem; border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        .align-tag.blue { background: var(--uti-blue-light); color: var(--uti-blue); }
+        .align-tag.red { background: var(--uti-red-light); color: var(--uti-red); }
+        .align-tag.green { background: var(--uti-green-light); color: var(--uti-green); }
+
+        /* ── Insight Callout ── */
+        .insight-callout {
+            background: var(--uti-blue-light);
+            border-radius: 8px;
+            padding: 1.75rem;
+            margin-top: 2rem;
+            display: flex; gap: 1rem; align-items: flex-start;
+            border-left: 4px solid var(--uti-blue);
+        }
+        .insight-callout .ic-icon { font-size: 1.5rem; min-width: 36px; }
+        .insight-callout h4 {
+            font-size: 0.95rem; font-weight: 700;
+            margin-bottom: 0.3rem; color: var(--uti-blue-dark);
+        }
+        .insight-callout p {
+            font-size: 0.85rem; color: var(--uti-gray);
+            line-height: 1.6;
+        }
+
+        /* ── Profile ── */
+        .profile-strip {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid rgba(0,0,0,0.06);
+            display: flex; align-items: center; gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .profile-avatar {
+            width: 72px; height: 72px;
+            border-radius: 10px;
+            background: var(--gradient-primary);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.6rem; font-weight: 800;
+        }
+        .profile-info h3 { font-size: 1.2rem; font-weight: 700; }
+        .profile-info p { font-size: 0.85rem; color: var(--uti-gray); }
+        .profile-links {
+            margin-left: auto;
+            display: flex; gap: 0.5rem;
+        }
+        .profile-link {
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            font-size: 0.78rem; font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(40,91,168,0.15);
+            color: var(--uti-blue);
+            transition: all 0.2s;
+        }
+        .profile-link:hover {
+            background: var(--uti-blue);
+            color: white;
+        }
+        .profile-link.primary {
+            background: var(--uti-blue);
+            color: white; border-color: var(--uti-blue);
+        }
+        .profile-link.primary:hover {
+            background: var(--uti-blue-dark);
+            border-color: var(--uti-blue-dark);
+        }
+
+        /* ── Toolkit Showcase ── */
+        .toolkit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        .toolkit-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        .toolkit-card .tk-icon {
+            width: 48px; height: 48px;
+            border-radius: 10px;
+            margin: 0 auto 1rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+        }
+        .toolkit-card h4 {
+            font-size: 0.95rem; font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .toolkit-card p {
+            font-size: 0.78rem; color: var(--uti-gray);
+            line-height: 1.5;
+        }
+
+        /* ── Calc Section ── */
+        .calc-section {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .calc-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 90% 10%, rgba(232,76,61,0.12), transparent 50%);
+        }
+        .calc-inner { position: relative; z-index: 2; }
+        .calc-section h3 {
+            font-size: 1.4rem; font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .calc-section > .calc-inner > p {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.9rem; margin-bottom: 1.5rem;
+        }
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.25rem;
+        }
+        .calc-input-group label {
+            display: block;
+            font-size: 0.75rem; font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: rgba(255,255,255,0.8);
+        }
+        .calc-input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-size: 1rem; font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+        .calc-input:focus {
+            outline: none;
+            border-color: var(--uti-red);
+        }
+        .calc-input::placeholder { color: rgba(255,255,255,0.3); }
+        .calc-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .calc-result { text-align: center; }
+        .calc-result .val {
+            font-size: 1.8rem; font-weight: 800;
+            color: var(--uti-red);
+        }
+        .calc-result .lbl {
+            font-size: 0.72rem; color: rgba(255,255,255,0.5);
+            margin-top: 0.2rem;
+        }
+
+        /* ── CTA / Footer ── */
+        .cta-section {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .cta-section h2 {
+            font-size: 2rem; font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+        .cta-section p {
+            color: var(--uti-gray);
+            max-width: 500px; margin: 0 auto 1.5rem;
+        }
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.85rem 2rem; border-radius: 8px;
+            font-weight: 600; font-size: 0.95rem;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none; cursor: pointer;
+        }
+        .cta-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--uti-gray);
+            font-size: 0.78rem;
+            border-top: 1px solid rgba(0,0,0,0.04);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-stats { flex-direction: column; gap: 1.5rem; }
+            .charts-row { grid-template-columns: 1fr; }
+            .calc-grid { grid-template-columns: 1fr; }
+            .calc-results { grid-template-columns: 1fr; }
+            .alignment-grid { grid-template-columns: 1fr; }
+            .pipeline-flow { flex-direction: column; }
+            .pipeline-step::after { display: none; }
+            .toolkit-grid { grid-template-columns: 1fr; }
+            section { padding: 3rem 1.25rem; }
+        }
+
+        /* ── Animations ── */
+        .fade-up {
+            opacity: 0; transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <div class="nav-logo">
+            <div class="nav-logo-mark">UTI</div>
+            <div class="nav-logo-text">&nbsp;&nbsp;Prepared for <strong>Learning &amp; OD Team</strong></div>
+        </div>
+        <div class="nav-links">
+            <a href="#landscape">Landscape</a>
+            <a href="#framework">OD Framework</a>
+            <a href="#dashboard">Impact Metrics</a>
+            <a href="#toolkit">Toolkit</a>
+            <a href="#roadmap">Roadmap</a>
+            <a href="#alignment">Why Me</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Strategic Proposal for Organizational Development Specialist
+        </div>
+        <h1>
+            Bridging Strategy &amp; Execution in<br>
+            <span class="accent">Organizational Development</span>
+        </h1>
+        <p>
+            A proactive demonstration of how I'd coordinate OD work plans, design high-impact toolkits, and drive measurable culture and performance outcomes &mdash; prepared exclusively for Universal Technical Institute.
+        </p>
+        <a href="#landscape" class="hero-cta">Explore the Proposal &darr;</a>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="num">220K+</div>
+                <div class="label">Students Trained<br>by UTI Since 1965</div>
+            </div>
+            <div class="hero-stat">
+                <div class="num">16</div>
+                <div class="label">Campus Locations<br>Across the US</div>
+            </div>
+            <div class="hero-stat">
+                <div class="num">35+</div>
+                <div class="label">Industry Partners<br>Including NASCAR &amp; BMW</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Current Landscape -->
+<section id="landscape">
+    <div class="section-inner">
+        <span class="section-label blue">Industry Analysis</span>
+        <h2 class="section-title">The 2026 Organizational Development Landscape</h2>
+        <p class="section-subtitle">
+            Key trends shaping how education institutions build culture, develop talent, and drive organizational effectiveness.
+        </p>
+
+        <div class="cards-grid fade-up">
+            <div class="card">
+                <div class="card-icon blue">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#285BA8" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Change Management Is the New Core Competency</h3>
+                <p>With 73% of change initiatives failing due to poor execution, organizations need OD specialists who can translate strategy into action &mdash; not just plan, but project-manage change through to adoption.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon red">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E84C3D" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h3>Data-Driven OD Interventions</h3>
+                <p>Leading L&amp;OD teams now measure engagement, training completion, and behavioral change with the same rigor as business KPIs. Survey analytics and LMS data are essential for demonstrating program ROI.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon blue">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#285BA8" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Talent Reviews &amp; Succession Planning</h3>
+                <p>82% of organizations now conduct formal talent reviews, but only 35% effectively link them to development plans. The OD Specialist bridges this gap by tracking follow-through and driving accountability.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon amber">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h3>Digital-First Learning Ecosystems</h3>
+                <p>LMS platforms like Cornerstone OnDemand are the backbone of modern L&amp;D. Organizations that integrate LMS analytics with OD strategy see 40% higher completion rates and 25% better knowledge retention.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon green">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4BA86D" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3>ADDIE Meets Agile Design</h3>
+                <p>The ADDIE framework remains foundational, but modern OD teams apply it iteratively &mdash; rapid prototyping toolkits and guides, gathering feedback, and refining before full rollout. Speed-to-value matters.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon red">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E84C3D" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </div>
+                <h3>Culture as Competitive Advantage</h3>
+                <p>For technical education institutions like UTI, employee culture directly impacts student outcomes. Engaged instructors deliver better training, and OD programs that improve culture drive measurable retention gains.</p>
+            </div>
+        </div>
+
+        <div class="insight-callout fade-up">
+            <div class="ic-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#285BA8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div>
+                <h4>Why This Role Matters at UTI</h4>
+                <p>With 16 campuses and 35+ industry partnerships, UTI's ability to deliver consistent, high-quality technical education depends on organizational effectiveness. The OD Specialist is the <strong>execution engine</strong> ensuring change management, performance initiatives, and talent programs don't just get planned &mdash; they get delivered, tracked, and measured for impact across every campus.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OD Framework -->
+<section id="framework" style="background: white;">
+    <div class="section-inner">
+        <span class="section-label red">Technical Vision</span>
+        <h2 class="section-title">End-to-End OD Project Execution Framework</h2>
+        <p class="section-subtitle">
+            How I'd architect the workflow from strategic initiative through to measured impact.
+        </p>
+
+        <div class="pipeline-diagram fade-up">
+            <div class="pipeline-flow">
+                <div class="pipeline-step">
+                    <div class="ps-num">1</div>
+                    <div class="ps-title">Needs Assessment</div>
+                    <div class="ps-desc">Surveys, focus groups, performance data analysis to identify OD priorities</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="ps-num">2</div>
+                    <div class="ps-title">Resource Design</div>
+                    <div class="ps-desc">ADDIE-based toolkits, guides, ILT materials, video scripts &amp; digital assets</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="ps-num">3</div>
+                    <div class="ps-title">Communication</div>
+                    <div class="ps-desc">Internal comms plans driving adoption, engagement, and stakeholder buy-in</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="ps-num">4</div>
+                    <div class="ps-title">Delivery &amp; Facilitation</div>
+                    <div class="ps-desc">Workshops, focus groups, LMS deployment, and change management execution</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="ps-num">5</div>
+                    <div class="ps-title">Measure &amp; Refine</div>
+                    <div class="ps-desc">Survey feedback, LMS analytics, progress dashboards, and leadership reports</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toolkit Showcase -->
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 0.5rem;">Sample OD Deliverables I'd Produce</h3>
+        <p style="font-size: 0.88rem; color: var(--uti-gray); margin-bottom: 1.5rem;">The kinds of high-impact resources this role creates &mdash; designed for consistency, clarity, and adoption.</p>
+
+        <div class="toolkit-grid fade-up">
+            <div class="toolkit-card">
+                <div class="tk-icon" style="background: var(--uti-blue-light);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#285BA8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h4>Change Management Toolkit</h4>
+                <p>Stakeholder mapping templates, communication timelines, readiness assessment checklists, and manager talking points for any org-wide initiative.</p>
+            </div>
+            <div class="toolkit-card">
+                <div class="tk-icon" style="background: var(--uti-red-light);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E84C3D" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                </div>
+                <h4>Manager Coaching Guide</h4>
+                <p>Step-by-step coaching frameworks for performance conversations, talent review follow-ups, and development planning &mdash; designed for busy campus leaders.</p>
+            </div>
+            <div class="toolkit-card">
+                <div class="tk-icon" style="background: var(--uti-green-light);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4BA86D" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h4>LMS Course &amp; Learning Paths</h4>
+                <p>Structured learning outlines, job aids, and video scripts deployed through Cornerstone OnDemand &mdash; with completion tracking and feedback loops built in.</p>
+            </div>
+            <div class="toolkit-card">
+                <div class="tk-icon" style="background: var(--uti-amber-light);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h4>Internal Comms Playbook</h4>
+                <p>Email templates, intranet copy, and multi-channel communication plans that drive consistent messaging and employee engagement across 16 campuses.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Dashboard -->
+<section id="dashboard">
+    <div class="section-inner">
+        <span class="section-label blue">Sample Deliverable</span>
+        <h2 class="section-title">OD Program Impact Dashboard</h2>
+        <p class="section-subtitle">
+            The kind of tracking and reporting I'd build to keep leadership informed and demonstrate program ROI.
+        </p>
+
+        <div class="dashboard-section fade-up" style="border: 2px solid rgba(40,91,168,0.08);">
+            <div class="dash-header">
+                <h3>FY2026 Learning &amp; OD Program Metrics</h3>
+                <div class="dash-tabs">
+                    <button class="dash-tab active" onclick="switchView('engagement')">Engagement</button>
+                    <button class="dash-tab" onclick="switchView('completion')">Completion</button>
+                    <button class="dash-tab" onclick="switchView('impact')">Impact</button>
+                </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-row">
+                <div class="kpi">
+                    <div class="kpi-label">Training Completion Rate</div>
+                    <div class="kpi-value">87%</div>
+                    <div class="kpi-change up">&uarr; 12pts from FY25</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Employee Engagement Score</div>
+                    <div class="kpi-value">4.2</div>
+                    <div class="kpi-change up">&uarr; 0.4 from baseline</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Manager NPS on OD Resources</div>
+                    <div class="kpi-value">+62</div>
+                    <div class="kpi-change up">Promoter zone</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Change Adoption Rate</div>
+                    <div class="kpi-value">78%</div>
+                    <div class="kpi-change neutral">Target: 80%</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-row">
+                <div class="chart-box">
+                    <h4>Monthly Training Completion Trend (by Campus Region)</h4>
+                    <div class="chart-container">
+                        <canvas id="completionChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h4>OD Initiative Impact by Category</h4>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Roadmap -->
+<section id="roadmap" style="background: white;">
+    <div class="section-inner">
+        <span class="section-label blue">Implementation Strategy</span>
+        <h2 class="section-title">90-Day Impact Roadmap</h2>
+        <p class="section-subtitle">
+            A phased approach to learning UTI's systems, delivering early wins, and scaling OD impact.
+        </p>
+
+        <div class="roadmap fade-up">
+            <div class="roadmap-phase p1">
+                <div class="phase-label">Days 1&ndash;30 &mdash; Learn &amp; Map</div>
+                <h4>Understand Systems &amp; Stakeholders</h4>
+                <ul>
+                    <li>Master Cornerstone OnDemand LMS administration and UTI's existing course catalog</li>
+                    <li>Shadow current OD sessions and review existing toolkits, guides, and communication templates</li>
+                    <li>Map stakeholders across campuses: L&amp;D Manager, campus directors, HR business partners</li>
+                    <li>Audit in-flight OD work plans: performance management cycle, talent review timelines, culture initiatives</li>
+                    <li>Set up project tracking dashboards in Smartsheet for all active initiatives</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase p2">
+                <div class="phase-label">Days 31&ndash;60 &mdash; Build &amp; Deliver</div>
+                <h4>First Deliverables &amp; Facilitation</h4>
+                <ul>
+                    <li>Design and deploy first OD toolkit (change management or coaching guide) using ADDIE framework</li>
+                    <li>Draft and execute communication plan for an active L&amp;OD initiative</li>
+                    <li>Facilitate first workshop or focus group session with campus managers</li>
+                    <li>Create reusable templates: ILT session outlines, job aids, video scripts</li>
+                    <li>Administer first engagement survey; collect and summarize feedback with recommendations</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase p3">
+                <div class="phase-label">Days 61&ndash;90 &mdash; Scale &amp; Optimize</div>
+                <h4>Process Improvement &amp; Measurement</h4>
+                <ul>
+                    <li>Build automated LMS reporting pipeline for training completion and engagement metrics</li>
+                    <li>Produce video content and digital learning assets for just-in-time learning</li>
+                    <li>Present OD program impact report to leadership with data-driven recommendations</li>
+                    <li>Establish standard operating procedures for recurring OD processes</li>
+                    <li>Identify opportunities for cross-campus best practice sharing</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="insight-callout fade-up" style="margin-top: 2rem;">
+            <div class="ic-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#285BA8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+                <h4>Immediate Value Unlock</h4>
+                <p>By establishing Smartsheet project dashboards and standardized communication templates in week one, I can give leadership instant visibility into every active OD initiative &mdash; status, milestones, blockers, and next steps &mdash; eliminating the "where does this stand?" question for every program.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ROI Calculator -->
+<section id="savings">
+    <div class="section-inner">
+        <span class="section-label amber">Business Impact</span>
+        <h2 class="section-title">OD Program ROI Calculator</h2>
+        <p class="section-subtitle">
+            Modeling how effective OD programs reduce turnover costs &mdash; the business case for investing in organizational development.
+        </p>
+
+        <div class="calc-section fade-up">
+            <div class="calc-inner">
+                <h3>Employee Retention Impact Model</h3>
+                <p>Adjust inputs to model the financial impact of OD-driven engagement and retention improvements across UTI's workforce.</p>
+                <div class="calc-grid">
+                    <div class="calc-input-group">
+                        <label>Total Employees</label>
+                        <input type="number" class="calc-input" id="calcEmployees" value="4000" oninput="updateCalc()">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Annual Turnover Rate (%)</label>
+                        <input type="number" class="calc-input" id="calcTurnover" value="25" step="0.1" oninput="updateCalc()">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Avg. Cost per Turnover ($)</label>
+                        <input type="number" class="calc-input" id="calcCost" value="12000" oninput="updateCalc()">
+                    </div>
+                </div>
+                <div class="calc-results">
+                    <div class="calc-result">
+                        <div class="val" id="calcCurrentCost">$12.00M</div>
+                        <div class="lbl">Current Annual Turnover Cost</div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="val" id="calcSavings">$1.80M</div>
+                        <div class="lbl">Projected Savings (15% turnover reduction via OD)</div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="val" id="calcROI">23.1x</div>
+                        <div class="lbl">ROI on $78K OD Specialist Investment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Value Alignment -->
+<section id="alignment" style="background: white;">
+    <div class="section-inner">
+        <span class="section-label blue">Candidate Alignment</span>
+        <h2 class="section-title">Why Ebenezer Osei</h2>
+        <p class="section-subtitle">
+            How my experience maps directly to what this OD Specialist role demands.
+        </p>
+
+        <div class="profile-strip fade-up">
+            <div class="profile-avatar">EO</div>
+            <div class="profile-info">
+                <h3>Ebenezer Osei</h3>
+                <p>I/O Psychologist &amp; Organizational Development Professional | MSc I/O Psychology, 4.0 GPA</p>
+            </div>
+            <div class="profile-links">
+                <a href="https://github.com/ebenosei" class="profile-link" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/ebenosei" class="profile-link primary" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+
+        <div class="alignment-grid fade-up">
+            <div class="align-card">
+                <div class="align-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div>
+                    <h4>LMS Administration &amp; Digital Learning</h4>
+                    <p>Administered LMS platforms at Dalex Finance, managing course deployment, learner tracking, and completion reporting. Worked with Velsoft Technologies' courseware to build and deliver structured learning paths. Directly transferable to Cornerstone OnDemand administration at UTI.</p>
+                    <span class="align-tag blue">LMS Admin &bull; Velsoft &bull; Cornerstone OnDemand</span>
+                </div>
+            </div>
+            <div class="align-card">
+                <div class="align-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div>
+                    <h4>Survey Design, Data Analysis &amp; Reporting</h4>
+                    <p>At mPharma, designed and administered engagement surveys across 500+ employees in 9 countries, analyzing results with Python and R to drive interventions that improved scores from 68% to 79%. Built executive dashboards (Power BI, DAX) at UGMC. Thesis research: N=135 survey study using Qualtrics and hierarchical regression.</p>
+                    <span class="align-tag blue">Qualtrics &bull; Python &bull; R &bull; Power BI &bull; Survey Design</span>
+                </div>
+            </div>
+            <div class="align-card">
+                <div class="align-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                    <h4>Workshop Facilitation &amp; Communication</h4>
+                    <p>Facilitated residential programming (RezFest, community events) at VSU for diverse student populations. Led an 8-person staff at Stanford serving 350+ residents. As SHRM Valdosta Business Outreach Chair, regularly present to mixed-technical audiences. Presented analytics findings to C-suite at mPharma.</p>
+                    <span class="align-tag red">Facilitation &bull; Public Speaking &bull; SHRM &bull; C-Suite</span>
+                </div>
+            </div>
+            <div class="align-card">
+                <div class="align-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <div>
+                    <h4>Change Management &amp; OD Execution</h4>
+                    <p>At mPharma, led a systemic bullying investigation and policy overhaul across 9 countries &mdash; full change management lifecycle from needs assessment through communication, rollout, and measurement. Redesigned competency-based selection processes (35% time-to-hire reduction) requiring organization-wide adoption.</p>
+                    <span class="align-tag blue">Change Management &bull; Policy Design &bull; Multi-Site</span>
+                </div>
+            </div>
+            <div class="align-card">
+                <div class="align-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                    <h4>I/O Psychology &amp; Adult Learning Foundation</h4>
+                    <p>MSc I/O Psychology (4.0 GPA) with coursework in personnel selection, motivation &amp; engagement, leadership, and research methods. Trained in ADDIE-aligned instructional design principles. The psychological science behind why adults learn, change, and adopt new behaviors is the foundation of everything I build.</p>
+                    <span class="align-tag green">I/O Psychology &bull; ADDIE &bull; Adult Learning &bull; Research</span>
+                </div>
+            </div>
+            <div class="align-card">
+                <div class="align-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div>
+                    <h4>Project Coordination &amp; Process Design</h4>
+                    <p>At VSU, reduced onboarding processing time by 80% through workflow redesign. Benchmarked residential programming against 4 peer institutions. At mPharma, automated HR reporting pipelines (Python/Power BI) cutting processing time by 80%. I turn one-off processes into repeatable, trackable systems.</p>
+                    <span class="align-tag blue">Workflow Automation &bull; Smartsheet &bull; Dashboards</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2>Let's Build Something That Lasts</h2>
+    <p>I'm ready to bring this level of OD rigor, facilitation skill, and project execution to UTI's Learning &amp; OD team from day one.</p>
+    <a href="mailto:ebenezerkofi.osei@gmail.com" class="cta-btn">
+        Get in Touch
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>Prepared by Ebenezer Osei for Universal Technical Institute &mdash; April 2026</p>
+    <p style="margin-top:0.3rem; font-size:0.7rem; color:#aaa;">
+        Data sources: Gartner L&amp;D Benchmarks, SHRM Workplace Learning Report, McKinsey Change Management, ATD State of the Industry, Cornerstone Research
+    </p>
+</footer>
+
+<script>
+// ── Nav scroll effect ──
+window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+// ── Fade-up animations ──
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── Dashboard tab switching ──
+function switchView(view) {
+    document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+// ── Calculator ──
+function updateCalc() {
+    const employees = parseFloat(document.getElementById('calcEmployees').value) || 0;
+    const turnover = parseFloat(document.getElementById('calcTurnover').value) || 0;
+    const cost = parseFloat(document.getElementById('calcCost').value) || 0;
+
+    const currentCost = employees * (turnover / 100) * cost;
+    const savings = currentCost * 0.15; // 15% turnover reduction via OD
+    const roi = savings / 78000; // $78K midpoint salary
+
+    document.getElementById('calcCurrentCost').textContent = formatCurrency(currentCost);
+    document.getElementById('calcSavings').textContent = formatCurrency(savings);
+    document.getElementById('calcROI').textContent = roi.toFixed(1) + 'x';
+}
+
+function formatCurrency(val) {
+    if (val >= 1e6) return '$' + (val / 1e6).toFixed(2) + 'M';
+    if (val >= 1e3) return '$' + (val / 1e3).toFixed(0) + 'K';
+    return '$' + val.toFixed(0);
+}
+
+// ── Charts ──
+const chartColors = {
+    blue: '#285BA8',
+    red: '#E84C3D',
+    green: '#4BA86D',
+    amber: '#F5A623',
+    blueLight: 'rgba(40,91,168,0.1)',
+};
+
+// Completion Trend Chart
+const completionCtx = document.getElementById('completionChart').getContext('2d');
+new Chart(completionCtx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [
+            {
+                label: 'West Region',
+                data: [72, 75, 78, 82, 85, 89],
+                borderColor: chartColors.blue,
+                backgroundColor: chartColors.blueLight,
+                fill: true,
+                tension: 0.4,
+                pointRadius: 3,
+                borderWidth: 2,
+            },
+            {
+                label: 'East Region',
+                data: [68, 70, 74, 76, 80, 84],
+                borderColor: chartColors.red,
+                backgroundColor: 'rgba(232,76,61,0.05)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 3,
+                borderWidth: 2,
+            },
+            {
+                label: 'Central Region',
+                data: [65, 69, 72, 77, 81, 87],
+                borderColor: chartColors.green,
+                backgroundColor: 'rgba(75,168,109,0.05)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 3,
+                borderWidth: 2,
+            },
+        ],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, font: { size: 10, family: 'Inter' }, padding: 16 },
+            },
+        },
+        scales: {
+            y: {
+                beginAtZero: false,
+                min: 60,
+                max: 100,
+                ticks: {
+                    callback: v => v + '%',
+                    font: { size: 10, family: 'Inter' },
+                    color: '#999',
+                },
+                grid: { color: 'rgba(0,0,0,0.04)' },
+                title: {
+                    display: true,
+                    text: 'Completion Rate (%)',
+                    font: { size: 10, family: 'Inter', weight: '500' },
+                    color: '#999',
+                },
+            },
+            x: {
+                ticks: { font: { size: 10, family: 'Inter' }, color: '#999' },
+                grid: { display: false },
+            },
+        },
+    },
+});
+
+// Impact by Category Chart
+const impactCtx = document.getElementById('impactChart').getContext('2d');
+new Chart(impactCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Performance Mgmt (32%)', 'Culture Programs (28%)', 'Talent Reviews (22%)', 'Change Mgmt (18%)'],
+        datasets: [{
+            data: [32, 28, 22, 18],
+            backgroundColor: [
+                chartColors.blue,
+                chartColors.red,
+                chartColors.green,
+                chartColors.amber,
+            ],
+            borderWidth: 0,
+            spacing: 4,
+            borderRadius: 6,
+        }],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '55%',
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    font: { size: 10, family: 'Inter' },
+                    padding: 16,
+                },
+            },
+        },
+    },
+});
+</script>
+
+</body>
+</html>
